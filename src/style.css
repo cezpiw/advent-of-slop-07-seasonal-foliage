@@ -1,0 +1,132 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05040f;
+  color: #f4ecdf;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.title {
+  position: fixed;
+  top: 18px;
+  left: 24px;
+  margin: 0;
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+#season {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.6s ease, letter-spacing 1.2s ease;
+  letter-spacing: 0.08em;
+}
+#season.fade {
+  opacity: 0;
+  letter-spacing: 0.3em;
+}
+#season-name {
+  margin: 0;
+  font: italic 400 clamp(34px, 5vw, 56px) / 1 'Cormorant Garamond', Georgia, serif;
+  text-shadow: 0 0 24px rgb(255 240 220 / 0.45);
+}
+#season-line {
+  margin: 6px 0 0;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+#hint {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+#hint.gone {
+  opacity: 0;
+}
+
+.controls {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+}
+.controls button {
+  padding: 5px 12px;
+  border: 1px solid rgb(244 236 223 / 0.25);
+  border-radius: 999px;
+  background: rgb(10 8 24 / 0.35);
+  color: inherit;
+  font: 300 13px 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s, border-color 0.3s;
+  backdrop-filter: blur(4px);
+}
+.controls button:hover,
+.controls button:focus-visible {
+  opacity: 1;
+  border-color: rgb(244 236 223 / 0.7);
+  outline: none;
+}
+.controls button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: rgb(255 220 160 / 0.8);
+}
+
+@media (max-width: 600px) {
+  .title {
+    top: 40px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+  }
+  #hint {
+    top: 64px;
+    font-size: 13px;
+    padding: 0 20px;
+  }
+  #season {
+    bottom: 64px;
+  }
+  .controls {
+    left: 0;
+    right: 0;
+    justify-content: center;
+  }
+}

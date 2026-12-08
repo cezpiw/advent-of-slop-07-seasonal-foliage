@@ -1,29 +1,38 @@
-# My Advent of AI Slop entry
+# The Turning Year
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 7 of [Advent of AI Slop](https://advent-of-slop.quesma.com): "Seasonal foliage". One fractal tree, copied and
+mirrored around a glowing seed into a mandala, goes once around the year in 80 seconds:
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+- **Spring**, the opening: pale buds and pink blossoms, five-fold like a flower.
+- **Summer**, the fullness: deep green and gold, eight-fold like a sun.
+- **Autumn**, the letting go: crimson and amber, and the leaves let go one by one and spiral away.
+- **Winter**, the stillness: bare branches of light with frost on the twigs, six-fold like a snowflake, under
+  falling snow.
 
-## Publishing
+The mandala breathes, once every ten seconds. Move the pointer and the branches lean and open. Click to plant a
+new seed: every tree has its own character, some curl into spirals, some open like stars. Scroll, drag or use the
+arrow keys to move through the year, and space to stay in one season. **Sound** is off until asked for: a slow
+drone whose chord changes with the seasons, and a bell for each new seed, made with WebAudio.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Everything is drawn on a 2D canvas: the tree in `src/main.ts`, the seasons and their colors in `src/season.ts`, the
+sound in `src/sound.ts`. The glow is the light layer drawn again, shrunk and blurred, on top of itself.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+For screenshots: `#y=2.3&seed=42&still&grown&clean` sets the time of year (0 spring to 4), the tree, stops time,
+skips the growing and hides the hint.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## Sources
 
-## More
+- Font: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) by Christian Thalmann, SIL Open
+  Font License, bundled through [`@fontsource/cormorant-garamond`](https://fontsource.org/fonts/cormorant-garamond).
+- No pictures or sounds are downloaded.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## How it was made
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+- Model: Claude Opus 5.5 (`claude-opus-5-5`).
+- Agent: Claude Code, working in the repository and checking its own screenshots of each season in headless Chrome.
+- Tokens: roughly 120,000 (an estimate; this session did not report an exact total).
+
+## Commands
 
 ```sh
 pnpm install

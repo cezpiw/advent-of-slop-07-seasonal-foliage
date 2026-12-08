@@ -3,20 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>The Turning Year: a fractal mandala of the four seasons</title>
+    <meta name="description" content="A breathing mandala of fractal trees that blossoms, glows, lets its leaves go and freezes, once around the year. Day 7 of Advent of AI Slop: Seasonal foliage." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="The Turning Year: a fractal mandala of the four seasons" />
+    <meta property="og:description" content="Fractal trees in sacred symmetry, from blossom to falling leaves to frost. Move to breathe, click to plant a new one." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#05040f" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="7" name="Seasonal foliage"></advent-badge>
+    <main id="app">
+      <canvas id="sky" role="img" aria-label="A glowing mandala of fractal trees, changing with the seasons: blossoms in spring, full leaves in summer, red leaves falling in autumn, frost in winter."></canvas>
+      <h1 class="title">The Turning Year</h1>
+      <div id="season" aria-live="polite">
+        <p id="season-name"></p>
+        <p id="season-line"></p>
+      </div>
+      <p id="hint">move to breathe &middot; click to plant a new tree &middot; scroll or drag through the year</p>
+      <div class="controls">
+        <button type="button" id="pause" aria-pressed="false">stay here</button>
+        <button type="button" id="seed">new seed</button>
+        <button type="button" id="sound" aria-pressed="false">sound off</button>
+      </div>
+    </main>
   </body>
 </html>
