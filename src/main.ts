@@ -61,7 +61,12 @@ const DEPTH = 10;
 const NODES = 2 ** (DEPTH + 1) - 1; // a full binary tree, levels 0 to DEPTH
 const GENES = 6;
 let genes = new Float32Array(NODES * GENES);
-let seed = Number(hash.get('seed') ?? Math.floor(Math.random() * 1e9));
+/** A number from the address, or the fallback when it is missing or not a number. */
+const num = (key: string, fallback: number): number => {
+  const v = Number(hash.get(key) ?? NaN);
+  return Number.isFinite(v) ? v : fallback;
+};
+let seed = num('seed', Math.floor(Math.random() * 1e9));
 
 function mulberry(a: number): () => number {
   return () => {
@@ -89,11 +94,13 @@ plant(seed);
 // ---------- Time and touch ----------
 
 const YEAR = reduced ? 160 : 80; // seconds in one year
-let year = Number(hash.get('y') ?? 0.15);
+let year = (((num('y', 0.15) % 4) + 4) % 4);
 let paused = hash.has('still');
 let time = 0;
 let growth = hash.has('grown') ? 1 : 0; // 0 to 1 while a new tree grows
-let pointer = { x: 0.5, y: 0.5, vx: 0, active: false };
+let pointer = { x: 0.5, y: 0.5 }; // where the branches lean, easing toward the target
+let target = { x: 0.5, y: 0.5 };
+let touching = false; // false until the pointer has been seen, so its first position is not a gust of wind
 let wind = 0;
 
 // ---------- Particles ----------
@@ -182,7 +189,7 @@ function drawTree(b: Blend, breath: number): void {
   const spread = b.spread * character.open * (1 + 0.1 * breath) + (0.5 - pointer.y) * 0.18;
   const trunk = R * 0.2;
   const leafBase = R * 0.011 * b.leafSize;
-  const { wild, ratio, lean, curl, open } = character;
+  const { wild, ratio, lean, curl } = character;
   const leaning = lean + (pointer.x - 0.5) * 0.3 + wind * 0.4;
 
   // Breadth-first: the node i has children 2i+1 and 2i+2.
@@ -544,6 +551,8 @@ function loop(now: number): void {
   if (!paused) year = (year + (4 / YEAR) * dt) % 4;
   growth = Math.min(1, growth + dt / 3.2);
   wind *= Math.pow(0.08, dt);
+  const ease = 1 - Math.pow(0.02, dt);
+  pointer = { x: pointer.x + (target.x - pointer.x) * ease, y: pointer.y + (target.y - pointer.y) * ease };
   const b = at(year);
   const breath = Math.sin((time * Math.PI * 2) / 10); // one breath every 10 seconds
   frame(b, breath, dt);
@@ -573,6 +582,8 @@ let dragX = 0;
 let moved = 0;
 
 canvas.addEventListener('pointerdown', (e) => {
+  if (!touching) target = { x: e.clientX / innerWidth, y: e.clientY / innerHeight };
+  touching = true;
   dragging = true;
   dragX = e.clientX;
   moved = 0;
@@ -580,9 +591,9 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 canvas.addEventListener('pointermove', (e) => {
   const nx = e.clientX / innerWidth;
-  wind += (nx - pointer.x) * 3;
-  wind = Math.max(-1.5, Math.min(1.5, wind));
-  pointer = { x: nx, y: e.clientY / innerHeight, vx: 0, active: true };
+  if (touching) wind = Math.max(-1.5, Math.min(1.5, wind + (nx - target.x) * 3));
+  touching = true;
+  target = { x: nx, y: e.clientY / innerHeight };
   if (dragging) {
     const dx = e.clientX - dragX;
     dragX = e.clientX;
@@ -595,7 +606,11 @@ canvas.addEventListener('pointerup', () => {
   if (moved < 6) reseed();
 });
 canvas.addEventListener('pointerleave', () => {
-  pointer = { ...pointer, x: 0.5, y: 0.5 };
+  touching = false;
+  target = { x: 0.5, y: 0.5 };
+});
+canvas.addEventListener('pointercancel', () => {
+  dragging = false;
 });
 addEventListener(
   'wheel',
@@ -606,6 +621,7 @@ addEventListener(
   { passive: true },
 );
 addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target instanceof HTMLButtonElement && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === ' ') {
     e.preventDefault();
